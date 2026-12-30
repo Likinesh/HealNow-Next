@@ -4,6 +4,9 @@ import { ArrowRight, Stethoscope } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Spotlight } from "@/components/ui/spotlight";
+import { CardSpotlight } from "@/components/ui/card-spotlight";
+import { HoverBorderGradient } from "@/components/ui/hover-border-gradient";
 import Pricing from "@/components/pricing";
 import { creditBenefits, features, testimonials } from "@/lib/data";
 import { SignedOut } from "@clerk/nextjs";
@@ -11,9 +14,14 @@ import { SignedOut } from "@clerk/nextjs";
 export default function Home() {
   return (
     <div className="bg-background">
-      {/* Hero Section */}
+      {/* Hero Section with Aceternity Emerald Spotlight */}
       <section className="relative overflow-hidden py-32">
-        <div className="container mx-auto px-4">
+        <Spotlight className="-top-40 left-0 md:left-48 md:-top-20" fill="#10b981" />
+        <div
+          className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(16,185,129,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,185,129,0.06)_1px,transparent_1px)] bg-[size:46px_46px] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_15%,#000_60%,transparent_100%)]"
+          aria-hidden="true"
+        />
+        <div className="container relative z-10 mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-8">
               <Badge
@@ -30,16 +38,12 @@ export default function Home() {
                 Book appointments, consult via video, and manage your healthcare
                 journey all in one secure platform.
               </p>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-emerald-600 text-white hover:bg-emerald-700"
-                >
-                  <Link href="/onboarding">
+              <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+                <Link href="/onboarding">
+                  <HoverBorderGradient>
                     Get Started <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+                  </HoverBorderGradient>
+                </Link>
                 <Button
                   asChild
                   variant="outline"
@@ -78,9 +82,9 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {features.map((feature, index) => (
-              <Card
+              <CardSpotlight
                 key={index}
-                className="bg-card border-emerald-900/20 hover:border-emerald-800/40 transition-all duration-300"
+                className="bg-card border-emerald-900/20 hover:border-emerald-500/40 transition-all duration-300"
               >
                 <CardHeader className="pb-2">
                   <div className="bg-emerald-900/20 p-3 rounded-lg w-fit mb-4">
@@ -93,7 +97,7 @@ export default function Home() {
                 <CardContent>
                   <p className="text-muted-foreground">{feature.description}</p>
                 </CardContent>
-              </Card>
+              </CardSpotlight>
             ))}
           </div>
         </div>
@@ -182,9 +186,9 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {testimonials.map((testimonial, index) => (
-              <Card
+              <CardSpotlight
                 key={index}
-                className="border-emerald-900/20 hover:border-emerald-800/40 transition-all"
+                className="border-emerald-900/20 hover:border-emerald-500/40 transition-all"
               >
                 <CardContent className="pt-6">
                   <div className="flex items-center mb-4">
@@ -206,7 +210,7 @@ export default function Home() {
                     &quot;{testimonial.quote}&quot;
                   </p>
                 </CardContent>
-              </Card>
+              </CardSpotlight>
             ))}
           </div>
         </div>
